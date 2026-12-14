@@ -8,8 +8,8 @@ The name refers to our 2027 preseason; the toolchain is deliberately 2026.
 1. Open this top-level folder in **2026 WPILib VS Code**.
 2. Run **WPILib: Build Robot Code** from the command palette.
 3. Run **WPILib: Simulate Robot Code** and choose the simulation GUI.
-4. Assign an Xbox-compatible controller (including an F310 in XInput mode) to port 0.
-5. Enable Teleoperated. Left stick moves; right-stick X rotates. Start zeros heading.
+4. Assign your selected controller to port 0 (Xbox is the default; see below).
+5. Enable Teleoperated. Use the controls listed below.
 6. Connect Elastic to `localhost`. Add `/SmartDashboard/Field` as a Field widget;
    YAMS also publishes drivetrain telemetry under its `swerve` name.
 
@@ -24,6 +24,26 @@ Command line (with WPILib 2026's Java 17 selected):
 .\gradlew.bat build
 .\gradlew.bat simulateJava
 ```
+
+## Choose Xbox or joystick
+
+In `Constants.java`, set `DRIVER_CONTROLLER` to `DriverControllerType.XBOX` or
+`DriverControllerType.JOYSTICK`, then rebuild and restart simulation (or deploy).
+Both use port 0, the same speed limits, and the same field-relative drive command.
+An F310 in XInput mode uses the Xbox setting.
+
+| Action | Xbox | Flight joystick |
+| --- | --- | --- |
+| Forward/back | Left-stick Y | Y axis (1) |
+| Left/right | Left-stick X | X axis (0) |
+| Rotate | Right-stick X | Twist axis (2) |
+| Zero heading | Start | Button 2 |
+
+Joystick models differ. Check axis numbers in the Driver Station / Sim GUI and
+adjust the `JOYSTICK_*` constants if needed. The default assumes forward, left,
+and counterclockwise input produce negative raw values, which the bindings negate.
+Only the selected controller's bindings are created. Switching is a code setting,
+not a live dashboard change.
 
 ## Read the code in this order
 
