@@ -3,6 +3,11 @@
 A small **WPILib 2026 / roboRIO** Java swerve project for preseason chassis work.
 The name refers to our 2027 preseason; the toolchain is deliberately 2026.
 
+## Project guide
+
+Open [docs/index.html](docs/index.html) in your browser for the code flow, controller
+mappings, field-relative driving, calibration concepts, and simulation setup.
+
 ## Open and run
 
 1. Open this top-level folder in **2026 WPILib VS Code**.
@@ -14,7 +19,8 @@ The name refers to our 2027 preseason; the toolchain is deliberately 2026.
    YAMS also publishes drivetrain telemetry under its `swerve` name.
 
 Driving uses field coordinates: forward is field +X, left is field +Y.
-There is no alliance flipping. Speed is capped at 1 m/s and pi rad/s for initial work.
+There is no alliance flipping. Forward and sideways input each scale to 1 m/s; turning scales to pi rad/s.
+Diagonal input can request about 1.41 m/s total.
 The default drive command runs only in enabled teleop and sends zero speeds when
 interrupted. There is no autonomous routine, PathPlanner, or vision integration yet.
 
