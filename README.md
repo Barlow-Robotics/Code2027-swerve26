@@ -8,6 +8,10 @@ The name refers to our 2027 preseason; the toolchain is deliberately 2026.
 Open [docs/index.html](docs/index.html) in your browser for the code flow, controller
 mappings, field-relative driving, calibration concepts, and simulation setup.
 
+For real hardware, follow [the module encoder calibration procedure](docs/calibration.html):
+check direction, restart, align forward, negate the measured angle, then verify
+the corrected CANcoder readings. Includes a printable four-module worksheet.
+
 ## Open and run
 
 1. Open this top-level folder in **2026 WPILib VS Code**.
