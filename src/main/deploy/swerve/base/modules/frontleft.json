@@ -2,12 +2,12 @@
   "$schema": "https://config.yagsl.com/schemas/module.json",
   "drive": {
     "type": "talonfx_krakenx60",
-    "id": 1,
+    "id": 30,
     "canbus": ""
   },
   "angle": {
     "type": "talonfx_krakenx60",
-    "id": 2,
+    "id": 20,
     "canbus": ""
   },
   "inverted": {
@@ -16,7 +16,7 @@
   },
   "absoluteEncoder": {
     "type": "cancoder_can",
-    "id": 3,
+    "id": 10,
     "channel": 0,
     "canbus": ""
   },
